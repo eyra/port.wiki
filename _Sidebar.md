@@ -5,4 +5,6 @@
   </a>
 </p>
 
-[[https://github.com/eyra/port/public/port_logo.svg|alt=Port]]
+[[https://github.com/eyra/port/public/logo192.png|alt=Port]]
+
+![Port](https://github.com/eyra/port/blob/master/public/port_logo.svg)
