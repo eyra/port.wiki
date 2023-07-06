@@ -1,5 +1,7 @@
 # Installation
 
+This guide covers the installation of Port locally, so you can start creating your own data donation studies!
+
 ## Installation Guide Pre-requisites
 
 Before installing Port, make sure you have the following software installed:
@@ -8,7 +10,7 @@ Before installing Port, make sure you have the following software installed:
 - Node.js: It is a JavaScript runtime environment required by Port.
 - Poetry: It is a build system for Python packages that Port uses.
 
-Note: The method of installing varies depending on your operating system, and is subject to change overtime. You might need to use
+Note: The method of installing varies depending on your operating system, and is subject to change overtime.
 
 ### Linux installation
 
