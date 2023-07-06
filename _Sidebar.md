@@ -5,11 +5,11 @@
 </p>
 
 
-<h3 align="center">
+<h3>
   <a href="https://github.com/eyra/port/wiki/Introduction-to-data-donation">Introduction to data donation</a>
 </h3>
 
 
-<h3 align="center">
+<h3>
   <a href="https://github.com/eyra/port/wiki/Development-setup">Development setup</a>
 </h3>
