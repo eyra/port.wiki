@@ -20,7 +20,6 @@ If you are using Linux, you can install Python and Node.js from the official rep
 2. Use your package manager to install Python and Node.js.
    - For example, on Ubuntu, you can run the following commands:
      ```
-     sudo apt update
      sudo apt install python3 nodejs
      ```
    - The commands may vary depending on your Linux distribution.
