@@ -43,7 +43,7 @@ All the UI components will run in the browser of the particpant as well as the P
 Data is only sent to the server upon the participant clicking a consent button.
 
 
-## Writing your first data donation flow
+## Writing your first data donation flow script
 
 After you have forked or cloned this repo and installed Port (see instruction) you can start creating your own donation flow. 
 
@@ -60,10 +60,19 @@ The directory contains the following files:
 `script.py` is the most important file and the one we will be working with. 
 
 Lets look at a full example. In this example we will be extracting data from a fictional twitter DDP. 
-Participants are asked to submit a zipfile (any zipfile will do in this case), and we will extract the filenames and some meta data from this zipfile.
-In a real study you would extract not only the filenames but also data.
+Participants are asked to submit a zipfile (any zipfile will do in this case), and we will extract the filenames and some meta data from this zipfile. In a real study you would extract something else of course.
 
-It must contain a function called `process` this function determines the entirity of your donation flow from start to finish.
+`script.py` must contain a function called `process` this function determines the whole donation flow from start to finish.
+If you want to follow along, you can find the example [here](https://github.com/trbKnl/port-example)
+
+Below you can find an annotated example of a process function.
+The function does the following:
+
+1. Ask the particpant to submit a zip file
+2. Perform validation on the submitted zip file, if not valid return to step 1
+3. Extract the data from the submitted zip file
+4. Render the extract data on screen in a table
+5. Send the data to the backend upon consent
 
 ```python
 # script.py
@@ -83,7 +92,7 @@ def process(participant_id: str):
         file_prompt = generate_file_prompt(platform, "application/zip, text/plain")
         file_prompt_result = yield render_page(platform, file_prompt, progressbar_percentage)
 
-        # If the participant submitted a file: continue
+        # If the participant submitted a file, continue
         if file_prompt_result.__type__ == 'PayloadString':
 
             # Validate the file the participant submitted
@@ -121,14 +130,18 @@ def process(participant_id: str):
                 else:
                     break
 
-        # The participant did not submit a file and pressed skip
+        # The participant did not submit a file (the participant pressed skip)
         else:
             break
 
+    # The participant reached the end of the donation flow
+    # Render a thank you page
     yield render_end_page()
 ```
 
 **The functions used in `process`**
+
+These are all the functions used in `process` together they make up `script.py`.
 
 <details>
 <summary>extract_the_data_you_are_interested_in</summary>
@@ -284,3 +297,19 @@ def donate(key, json_string):
 ```
 
 </details>
+
+### Start writing your own `script.py` using the Port api
+
+With the elements from the example you can already build some pretty nice donation studies.
+Start creating your own by `script.py` by adapting this example to your own needs, for example, instead of filenames extract data you would actually like to have from your participants.
+
+### Try the donation flow from the perspective of the participant
+
+If you want to try out the above example, follow the installation instructions and start the server with `npm run watch`.
+
+### Tips when writing your own `script.py`
+
+**Split the extraction logic from the data donation flow logic**
+You can define your own modules,
+
+## Limits of Port
