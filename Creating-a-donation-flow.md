@@ -55,21 +55,25 @@ The directory contains the following files:
 * `api/commands.py`: Contains the Render and the Donata commands
 * `main.py`: The main driver of you donation flow, you don't need to touch this file
 
-
 ### `script.py`
 
-This is the most important file. It must contain a function called process, this function determines the entirity of your donation flow, from start to finish.
+`script.py` is the most important file and the one we will be working with. 
 
-Lets look at a full example:
+Lets look at a full example. In this example we will be extracting data from a fictional twitter DDP. 
+Participants are asked to submit a zipfile (any zipfile will do in this case), and we will extract the filenames and some meta data from this zipfile.
+In a real study you would extract not only the filenames but also data.
+
+It must contain a function called `process` this function determines the entirity of your donation flow from start to finish.
 
 ```python
+# script.py
 import port.api.props as props
 from port.api.commands import (CommandSystemDonate, CommandUIRender)
 
 import pandas as pd
 import zipfile
 
-def process(session_id: str):
+def process(participant_id: str):
     platform = "Twitter"
     progressbar_percentage = 50
 
@@ -100,7 +104,7 @@ def process(session_id: str):
 
                 # If the participant wants to donate the data gets donated
                 if consent_prompt_result.__type__ == "PayloadJSON":
-                    yield donate(f"{session_id}-{platform}", consent_prompt_result.value)
+                    yield donate(f"{participant_id}-{platform}", consent_prompt_result.value)
 
                 break
 
@@ -123,6 +127,8 @@ def process(session_id: str):
 
     yield render_end_page()
 ```
+
+**The functions used in `process`**
 
 <details>
 <summary>extract_the_data_you_are_interested_in</summary>
