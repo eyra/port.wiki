@@ -24,9 +24,9 @@ If you are using Linux, you can install Python and Node.js from the official rep
      ```
    - The commands may vary depending on your Linux distribution.
 
-### Mac installation 
+### Mac OSX installation 
 
-If you are using a Mac, you can install Python and Node.js using the [HomeBrew](https://brew.sh/) package manager. Follow these steps:
+If you are using a Mac OSX, you can install Python and Node.js using the [HomeBrew](https://brew.sh/) package manager. Follow these steps:
 
 1. Open your terminal.
 2. Install HomeBrew following [instructions](https://brew.sh/)
@@ -45,7 +45,7 @@ There are two options for Windows installation:
 2. Go to the Python official website ([python.org](https://www.python.org)) and download the latest version of Python for Windows. Run the installer and follow the prompts to install Python.
 3. Go to the Node.js official website ([nodejs.org](https://nodejs.org)) and download the latest version of Node.js for Windows. Run the installer and follow the prompts to install Node.js.
 
-Please note that while `Port` is not extensively tested on Windows, it should still work. It may require some additional steps to get it working correctly.
+Please note that while `Port` is not extensively tested on Windows, however, it should work just fine, you may need to perform some additional steps to get it working correctly.
 
 ### Poetry installation
 
