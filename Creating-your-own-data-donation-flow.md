@@ -65,14 +65,17 @@ Participants are asked to submit a zipfile (any zipfile will do in this case), a
 `script.py` must contain a function called `process` this function determines the whole donation flow from start to finish.
 If you want to follow along, you can find the example [here](https://github.com/trbKnl/port-example)
 
-Below you can find an annotated example of a process function.
-The function does the following:
+In this example process defines the following data donation flow:
 
 1. Ask the particpant to submit a zip file
 2. Perform validation on the submitted zip file, if not valid return to step 1
 3. Extract the data from the submitted zip file
 4. Render the extract data on screen in a table
 5. Send the data to the backend upon consent
+
+Although these can vary per data donation flow, they will be more or less similar.
+
+Below you can find an annotated example of a process function:
 
 ```python
 # script.py
@@ -89,7 +92,7 @@ def process(participant_id: str):
     # Start of the data donation flow
     while True:
         # Ask the participant to submit a file
-        file_prompt = generate_file_prompt(platform, "application/zip, text/plain")
+        file_prompt = generate_file_prompt(platform)
         file_prompt_result = yield render_page(platform, file_prompt, progressbar_percentage)
 
         # If the participant submitted a file, continue
@@ -199,11 +202,9 @@ def validate_the_participants_input(zip_file: str) -> bool:
             return True
     except zipfile.BadZipFile:
         return False
-
 ```
 
 </details>
-
 
 <details>
 <summary>render_end_page</summary>
@@ -241,6 +242,10 @@ def render_page(platform: str, body, progress: int):
 
 ```python
 def generate_retry_prompt(platform: str) -> props.PropsUIPromptConfirm:
+    """
+    Generates a retry screen, this can be used if validation failed for example.
+    You can aks the participant to try again, and go back to the submit file prompt
+    """
     text = props.Translatable({
         "en": f"Unfortunately, we cannot process your {platform} file. Continue, if you are sure that you selected the right file. Try again to select a different file.",
         "nl": f"Helaas, kunnen we uw {platform} bestand niet verwerken. Weet u zeker dat u het juiste bestand heeft gekozen? Ga dan verder. Probeer opnieuw als u een ander bestand wilt kiezen."
@@ -263,12 +268,16 @@ def generate_retry_prompt(platform: str) -> props.PropsUIPromptConfirm:
 <summary>generate_file_prompt</summary>
 
 ```python
-def generate_file_prompt(platform, extensions) -> props.PropsUIPromptFileInput:
+def generate_file_prompt(platform: str) -> props.PropsUIPromptFileInput:
+    """
+    Generates a prompt that asks the participant to input a file
+    """
     description = props.Translatable({
         "en": f"Please follow the download instructions and choose the file that you stored on your device. Click “Skip” at the right bottom, if you do not have a {platform} file. ",
         "nl": f"Volg de download instructies en kies het bestand dat u opgeslagen heeft op uw apparaat. Als u geen {platform} bestand heeft klik dan op “Overslaan” rechts onder."
     })
-    return props.PropsUIPromptFileInput(description, extensions)
+ 
+    return props.PropsUIPromptFileInput(description, "application/zip, text/plain")
 ```
 
 </details>
@@ -278,6 +287,9 @@ def generate_file_prompt(platform, extensions) -> props.PropsUIPromptFileInput:
 
 ```python
 def generate_consent_prompt(df: pd.DataFrame) -> props.PropsUIPromptConsentForm:
+    """
+    Generetas a prompt screen with table(s) with the extract data for the participant to review
+    """
     table_title = props.Translatable({
         "en": "Zip file contents",
         "nl": "Inhoud zip bestand"
@@ -293,15 +305,26 @@ def generate_consent_prompt(df: pd.DataFrame) -> props.PropsUIPromptConsentForm:
 
 ```python
 def donate(key, json_string):
+    """
+    Sends data to the backend
+    """
     return CommandSystemDonate(key, json_string)
 ```
 
 </details>
 
+### The usage of `yield` in `script.py`
+
+Did you notice `yield` instead of return? `yield` makes sure that whenever the code resumes after a page render its starts where it left off.
+If you render a page you need to use yield instead of return, just like in the example.
+
 ### Start writing your own `script.py` using the Port api
 
-With the elements from the example you can already build some pretty nice donation studies.
-Start creating your own by `script.py` by adapting this example to your own needs, for example, instead of filenames extract data you would actually like to have from your participants.
+Now that you have seen a full example, you can start to try and create your own studies. With the elements from the example you can already build some pretty nice data donation studies.
+Start creating your own by `script.py` by adapting this example to your own needs, for example, instead of filenames you could extract data you would actually like to extract yourself.
+
+If you want to see which up what ui elements are available to you checkout `api/props.py`. 
+In general you need to construct your own prompts and render them with `render_page` (dont forget `yield`)
 
 ### Try the donation flow from the perspective of the participant
 
@@ -310,6 +333,30 @@ If you want to try out the above example, follow the installation instructions a
 ### Tips when writing your own `script.py`
 
 **Split the extraction logic from the data donation flow logic**
-You can define your own modules,
+You can define your own modules use them to organize your code and make it reusable
+
+**Develop in seperate script**
+You are better off engineering your extraction logic in different scripts and put them in `script.py` whenever you are finished and only need to do small tweaks
+
+**Develop your own modules**
+You can define your own modules use them to organize your code and make it reusable
+
+**Check the browser console**
+In case of errors they will show up in the browser console. You can write data to standard out in Python and it will also show up in the browser console (for example with `print`)
+
+**Keep the diverse nature of DDPs into account**
+At least check a couple of DDPs to make sure its reflective of the population you are interesed in. Thinks you can check are: data formats (html, json, plain text, csv, etc.), language settings (they somethines lead to json keys being in a different language or file names other than English).
+
+**Don't let your code crash**
+You cannot have your script crash, if your Python script crashes the flow stops as well. This is not a good experience for your participant.
+For example in the code you do the following: `value_i_want_to_extract = extracted_data_in_a_dictionary["interesting key"]` if the key `"interesting key"` does not exists, because it does not occur in the data of the participant, the script crashes and the participant cannot continue the data donation flow.
 
 ## Limits of Port
+
+Currently Port has the following limitations:
+
+* Port is just a frontend, you need to package this together with a server and deploy it with a data storage solution that securely stores the donated data. This can be quite the task, checkout the solutions that are already out there.
+* Port is running in the browser of the participant that brings in limitations, such as constraints on the files parpticpant can submit. The limits are around 2GiB thats what Pyodide can handle. But less is better. So keep that in mind whenever you, for example, want to collect data from Youtube: your participants should exclude the videos they updated from their DDP (including these would result in a huge number of separate DDPs of around 2GiB)
+* Port currently works with textual data, nothing keeps us from using other formats in the future (but the constraints on file sizes are still there)
+* Port should run fine on mobile, however its not optimized for it yet, you might need to do some tweaking yourself
+* The tables in Port have a search feature which can be slow when table sizes go over a certain number of records (5000-10000) with the number columns also being a factor. In case you expect huge tables from your participant, you should split up the tables into smaller tables and present those.
