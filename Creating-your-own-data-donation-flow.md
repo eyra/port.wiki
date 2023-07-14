@@ -14,10 +14,11 @@ This process goes roughly as follows:
 
 ## How does Port work?
 
-Port is in essence a toolkit with which you can build your own data donation flow.
 
 **The idea behind Port**
-It has been designed in such a way, because each data donation study is different: researchers are interested in different packages and researchers are interested in different data. 
+Port is in essence a toolkit with which you can build your own data donation flow.
+Port is a toolkit because in general researchers are interested in different packages and are interested in different data. 
+Because the needs of researcher are different, this approach is favoured over a one size fits all approach.
 
 This toolkit approach has several benefits:
 
@@ -25,7 +26,6 @@ This toolkit approach has several benefits:
 2. You can extract (and possibly aggregate) the data you need for you study, which we think is important and is often required by your ethical review board or data privacy officer.
 
 These benefits come at the cost of added complexity, compared to a one size fits all approach that extracts most or all data from the researcher.
-
 
 **The design of Port**
 Port is a toolkit with which you can build your own data donation study. Port contains reusable components (such as: a screen that prompts the participant to submit their DDP and a screen with tables that the participants need to review prior to donation) that you can use and combine in creative ways to make your own study.
@@ -35,7 +35,6 @@ These components are specified and combined in a Python script that is created b
 1. The python script determines which user interface (UI) component needs to be shown to the participant
 2. Whenever the participant is done interacting with the UI component, the result is returned to the script
 3. The script handles the return result en determine the next UI component that the participant needs to see, go back to 1. until the end of the donation flow
-
 
 **The architecture of Port**
 Port is a webapplication (build with [React](https://react.dev/) and [Pyodide](https://pyodide.org/en/stable/)) that completely runs in the browser of the participant. 
