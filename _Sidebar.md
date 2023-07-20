@@ -17,3 +17,7 @@
 <h3>
   <a href="https://github.com/eyra/port/wiki/Creating-your-own-data-donation-flow">Creating your own data donation flow</a>
 </h3>
+
+<h3>
+  <a href="https://github.com/eyra/port/wiki/Previous-data-donation-studies">Previous data donation studies</a>
+</h3>
