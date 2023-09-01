@@ -6,7 +6,7 @@ Take a look at the following data donation flows. These flows could server as in
 
 **[Port D3I Pilot](https://github.com/d3i-infra/port-d3i-pilot)**
  
-This study investigated algorithmic profiling by Twitter, Instagram and Facebook and examined conent consumption on YouTube.
+This study investigated algorithmic profiling by Twitter, Instagram and Facebook and examined content consumption on YouTube.
 This data donation flow was used in the D3I pilot. 
 
 Platforms used in this study:
@@ -77,5 +77,5 @@ Port version used: v1 with [Next](https://github.com/eyra/mono) on Azure
 
 **[WhatsApp Study at the UU](https://github.com/sodascience/port-poc)**
 
-In this study WhatsApp data is extracted from the participant and aggregated in order to annonymize it. This study uses a deprecated version of Port, but major parts of the extraction script can be reused.
+In this study WhatsApp data is extracted from the participant and aggregated in order to anonymize it. This study uses a deprecated version of Port, but major parts of the extraction script can be reused.
 
