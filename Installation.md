@@ -7,8 +7,8 @@ This guide covers the installation of Port locally, so you can start creating yo
 Before installing Port, make sure you have the following software installed:
 
 - Python: It is a programming language required by Port.
-- Node.js: It is a JavaScript runtime environment required by Port.
-- Poetry: It is a build system for Python packages that Port uses.
+- Node.js: It is a JavaScript runtime environment required by Port. Make sure it is at least version 16
+- Poetry: It is a build system for Python packages that Port uses. 
 
 Note: The method of installing varies depending on your operating system, and is subject to change overtime.
 
