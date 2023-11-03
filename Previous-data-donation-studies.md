@@ -79,3 +79,17 @@ Port version used: v1 with [Next](https://github.com/eyra/mono) on Azure
 
 In this study WhatsApp data is extracted from the participant and aggregated in order to anonymize it. This study uses a deprecated version of Port, but major parts of the extraction script can be reused.
 
+
+**[Twitter, Instagram and facebook Study at the UvA](https://github.com/uvacw/port-pilotUvA-02)**
+
+This study examines the participants interaction with corporations on social media. 
+In this study no actual data is collected. An aggregate version of data will be presented to themselves and will be discussed together with the reseacher in a lab setting.
+
+Platforms used in this study:
+
+- TikTok
+- Facebook
+- Instagram
+
+Port version used: v1 with Next on Azure
+
